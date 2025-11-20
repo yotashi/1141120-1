@@ -16,7 +16,7 @@
     width: 100%; padding: 10px; background-color: #007bff; color: white; border: none; border-radius: 5px; font-size: 16px;
   }
   button:hover { background-color: #0056b3; cursor: pointer; }
-  .status { margin-top: 15px; text-align: center; font-weight: bold; }
+  .status { margin-top: 15px; text-align: center; font-weight: bold; word-break: break-word; }
 </style>
 </head>
 <body>
@@ -67,7 +67,7 @@
   document.getElementById('date').value = new Date().toISOString().slice(0,10);
 
   // 這裡填上你的 Apps Script Web App URL
-  const API_URL = "https://script.google.com/macros/s/AKfycbw4Tbw46kJY0f7D3Bn-5Ij-9no3cj7fF86M_IUB2UvHPCogcIocCCcJClrxyUUiEWcFoQ/exec";
+  const API_URL = "https://script.google.com/macros/s/AKfycbwNmMoU_3_nhMcGbXN2ROTL8AzXetxJnued4C_fz5JTuslfbFTYPn3pvbkRuZCE289qfw/exec";
 
   function submitData() {
     const data = {
@@ -92,7 +92,7 @@
     .then(res => res.json())
     .then(res => {
       if(res.status === 'ok'){
-        document.getElementById('status').textContent = "填報成功！";
+        document.getElementById('status').textContent = "✅ 填報成功！";
         // 清空數字欄位
         document.getElementById('a').value = 0;
         document.getElementById('b').value = 0;
@@ -100,14 +100,16 @@
         document.getElementById('d').value = 0;
         document.getElementById('e').value = 0;
       } else {
-        document.getElementById('status').textContent = "錯誤：" + (res.message || "請稍後重試");
+        // 顯示完整 JSON 錯誤訊息，方便 debug
+        document.getElementById('status').textContent = "❌ 錯誤：" + JSON.stringify(res);
       }
     })
     .catch(err => {
-      document.getElementById('status').textContent = "網路錯誤：" + err;
+      document.getElementById('status').textContent = "❌ 網路錯誤：" + err;
     });
   }
 </script>
 
 </body>
 </html>
+
